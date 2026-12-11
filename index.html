@@ -83,57 +83,6 @@ footer{text-align:center;margin-top:35px;color:#aebbd0;font-size:12px;line-heigh
 footer strong{background:linear-gradient(90deg,#ffd700,#fff,#c9d0dc);-webkit-background-clip:text;background-clip:text;color:transparent}
 [hidden]{display:none!important}
 @media(max-width:380px){.dashboard-title{font-size:18px}.stat-number{font-size:23px}.stats-grid{gap:7px}}
-
-/* ANDROID INSTALL POPUP */
-.install-modal{
-position:fixed;
-inset:0;
-z-index:99999;
-display:none;
-align-items:center;
-justify-content:center;
-padding:20px;
-background:rgba(0,0,0,.78);
-}
-.install-modal.show{display:flex}
-.install-modal-box{
-position:relative;
-width:100%;
-max-width:360px;
-padding:26px 20px 22px;
-border:1px solid var(--gold);
-border-radius:18px;
-background:linear-gradient(145deg,#102442,#030a18);
-box-shadow:0 18px 50px rgba(0,0,0,.55);
-text-align:center;
-}
-.install-modal-box h3{
-color:var(--gold);
-margin:0 28px 12px;
-}
-.install-modal-box p{
-color:#d5dcec;
-font-size:14px;
-line-height:1.6;
-margin:0 0 20px;
-}
-.install-modal-box .button{
-display:block;
-width:100%;
-margin:0;
-}
-.install-modal-close{
-position:absolute;
-right:10px;
-top:7px;
-border:0;
-background:transparent;
-color:#fff;
-font-size:28px;
-line-height:1;
-cursor:pointer;
-padding:4px 8px;
-}
 </style>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -171,9 +120,11 @@ padding:4px 8px;
 Download and install the official Kulzzy Radio Android app.
 </p>
 
-<button class="button" type="button" onclick="openAndroidInstall()">
+<a class="button"
+href="https://github.com/kulzzy/KULZZY-RADIO-APPS/releases/download/v1.0.4/Kulzzy-Radio.apk"
+download="Kulzzy-Radio.apk">
 INSTALL KULZZY RADIO
-</button>
+</a>
 </section>
 
 <!-- APPLE -->
@@ -735,62 +686,6 @@ instructions.hidden=false;
 message.textContent="Follow the instructions below to install Kulzzy Radio.";
 button.textContent="INSTALLATION INSTRUCTIONS";
 }
-</script>
-
-<!-- ANDROID INSTALLATION POPUP -->
-<div class="install-modal" id="androidInstallModal" role="dialog" aria-modal="true" aria-labelledby="androidInstallTitle">
- <div class="install-modal-box">
-  <button type="button" class="install-modal-close" onclick="closeAndroidInstall()" aria-label="Close">&times;</button>
-  <h3 id="androidInstallTitle">INSTALL KULZZY RADIO</h3>
-  <p id="androidInstallMessage">Install the official Kulzzy Radio Android app on your phone.</p>
-  <a class="button" id="androidApkDownload" href="https://github.com/kulzzy/KULZZY-RADIO-APPS/releases/download/v1.0.4/Kulzzy-Radio.apk" download="Kulzzy-Radio.apk" onclick="androidDownloadStarted()">INSTALL</a>
- </div>
-</div>
-
-<script>
-/* ANDROID APK INSTALLATION */
-function openAndroidInstall(){
-const modal=document.getElementById("androidInstallModal");
-const message=document.getElementById("androidInstallMessage");
-
-if(message){
-message.textContent="Install the official Kulzzy Radio Android app on your phone.";
-}
-
-if(modal){
-modal.classList.add("show");
-}
-}
-
-function closeAndroidInstall(){
-const modal=document.getElementById("androidInstallModal");
-
-if(modal){
-modal.classList.remove("show");
-}
-}
-
-function androidDownloadStarted(){
-const message=document.getElementById("androidInstallMessage");
-
-if(message){
-message.textContent="Your APK download is starting. Open Kulzzy-Radio.apk from your Downloads to complete installation.";
-}
-}
-
-document.addEventListener("click",function(event){
-const modal=document.getElementById("androidInstallModal");
-
-if(modal && event.target===modal){
-closeAndroidInstall();
-}
-});
-
-document.addEventListener("keydown",function(event){
-if(event.key==="Escape"){
-closeAndroidInstall();
-}
-});
 </script>
 
 </body>
