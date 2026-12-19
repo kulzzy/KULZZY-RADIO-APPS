@@ -257,30 +257,16 @@ INSTALL KULZZY RADIO
 
 <div id="appleSafariInstructions" class="instructions" style="display:none;">
 
-<h3>✦ iPHONE &amp; iPAD USERS</h3>
+<h3>✦ iPHONE &amp; iPAD INSTALLATION</h3>
 
 <ol>
-<li>Open the Kulzzy Radio website in Safari.</li>
+<li>Open Kulzzy Radio in your browser.</li>
 <li>Tap the Share button (square with an upward arrow).</li>
 <li>Scroll down and select Add to Home Screen.</li>
 <li>Tap Add at the top right.</li>
 <li>Return to your home screen.</li>
 <li>Tap the Kulzzy Radio icon to launch the app.</li>
 </ol>
-
-</div>
-
-<div id="appleOtherBrowser" class="instructions" style="display:none;">
-
-<h3>One more step!</h3>
-
-<p>You're using a browser that may not support installing Kulzzy Radio directly.</p>
-
-<p>Please copy our app address, open Safari, paste the address and follow the installation instructions.</p>
-
-<button class="button" type="button" onclick="copyKulzzyAddress()">COPY APP ADDRESS</button>
-
-<p id="appleCopyMessage" style="color:#ffd700;"></p>
 
 </div>
 
@@ -821,31 +807,13 @@ button.textContent="SUBMIT YOUR COMMENT";
 /* APPLE DEVICE INSTRUCTIONS */
 (function(){
 var ua=navigator.userAgent;
-var isAppleDevice=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+var isAppleDevice=/iPhone|iPad|iPod/i.test(ua)||
+(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 
 if(!isAppleDevice)return;
 
-var isSafari=/Safari/i.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo|GSA|YaBrowser/i.test(ua);
-
-document.getElementById("appleSafariInstructions").style.display=isSafari?"block":"none";
-document.getElementById("appleOtherBrowser").style.display=isSafari?"none":"block";
+document.getElementById("appleSafariInstructions").style.display="block";
 })();
-
-/* COPY APP ADDRESS */
-function copyKulzzyAddress(){
-var address="https://kulzzy-radio-main-app.pages.dev/";
-var message=document.getElementById("appleCopyMessage");
-
-if(navigator.clipboard&&navigator.clipboard.writeText){
-navigator.clipboard.writeText(address).then(function(){
-message.textContent="Address copied! Open Safari and paste it.";
-}).catch(function(){
-window.prompt("Copy this Kulzzy Radio address:",address);
-});
-}else{
-window.prompt("Copy this Kulzzy Radio address:",address);
-}
-}
 
 /* COMPUTER INSTALLATION */
 var deferredInstallPrompt=null;
